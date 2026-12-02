@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>People Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>People Management Dashboard</h1>
+
+    <a href="{{ url_for('add_person') }}">
+        <button>Add Person</button>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <button>Logout</button>
+    </a>
+
+    <h2>People List</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>City</th>
+        </tr>
+
+        {% for person in people %}
+        <tr>
+            <td>{{ person[0] }}</td>
+            <td>{{ person[1] }}</td>
+            <td>{{ person[2] }}</td>
+            <td>{{ person[3] }}</td>
+            <td>{{ person[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if not people %}
+        <p>No people added yet.</p>
+    {% endif %}
+
+</body>
+</html>
