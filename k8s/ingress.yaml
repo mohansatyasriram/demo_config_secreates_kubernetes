@@ -21,7 +21,7 @@ spec:
               service:
                 name: admin-service
                 port:
-                  number: 5001
+                  number: 6001
 
           # Dashboard application
           - path: /dashboard
@@ -30,4 +30,4 @@ spec:
               service:
                 name: dashboard-service
                 port:
-                  number: 5002
+                  number: 6002
