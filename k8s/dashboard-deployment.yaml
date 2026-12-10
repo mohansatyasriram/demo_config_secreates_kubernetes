@@ -1,24 +1,31 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: dashboard
   namespace: ad-dash
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: dashboard
+
   template:
     metadata:
       labels:
         app: dashboard
+
     spec:
       containers:
         - name: dashboard
           image: veer747u/people-dashboard:latest
           imagePullPolicy: IfNotPresent
+
           ports:
             - containerPort: 5002
+
           env:
             - name: DASHBOARD_PORT
               value: "5002"

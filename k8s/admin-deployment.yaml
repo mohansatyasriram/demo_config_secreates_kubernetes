@@ -1,24 +1,31 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: admin
   namespace: ad-dash
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: admin
+
   template:
     metadata:
       labels:
         app: admin
+
     spec:
       containers:
         - name: admin
           image: veer747u/people-admin:latest
           imagePullPolicy: IfNotPresent
+
           ports:
             - containerPort: 5001
+
           env:
             - name: ADMIN_PORT
               value: "5001"

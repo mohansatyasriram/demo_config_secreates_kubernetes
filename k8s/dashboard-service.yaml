@@ -8,6 +8,6 @@ spec:
   selector:
     app: dashboard
   ports:
-    - port: 5002
-      targetPort: 5002
-      nodePort: 30052
+    - port: 6002   # service port
+      targetPort: 5002   # target of the conatiner application pod
+      nodePort: 30052    # node port of the servcice of external acess
