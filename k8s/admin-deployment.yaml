@@ -37,4 +37,4 @@ spec:
                   key: SECRET_KEY
 
             - name: DASHBOARD_URL
-              value: "http://192.168.49.2:30052/dashboard"
+              value: "http://people.test/dashboard"
