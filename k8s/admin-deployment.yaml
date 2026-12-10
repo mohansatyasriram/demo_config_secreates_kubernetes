@@ -21,7 +21,7 @@ spec:
       containers:
         - name: admin
           image: veer747u/people-admin:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 5001

@@ -21,7 +21,7 @@ spec:
       containers:
         - name: dashboard
           image: veer747u/people-dashboard:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 5002
