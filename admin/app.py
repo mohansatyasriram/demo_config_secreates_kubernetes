@@ -56,7 +56,7 @@ def create_admin():
 
 
 # Login page
-@app.route("/", methods=["GET", "POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":

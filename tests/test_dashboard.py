@@ -22,7 +22,7 @@ def test_add_and_display_person(monkeypatch, tmp_path):
     with client.session_transaction() as session:
         session["admin"] = "admin"
 
-    response = client.post("/add", data={
+    response = client.post("/dashboard/add", data={
         "name": "John",
         "email": "john@example.com",
         "age": "25",
@@ -31,7 +31,7 @@ def test_add_and_display_person(monkeypatch, tmp_path):
 
     assert response.status_code == 302
 
-    response = client.get("/")
+    response = client.get("/dashboard")
 
     assert response.status_code == 200
     assert b"John" in response.data
@@ -57,7 +57,7 @@ def test_admin_dashboard_connection(monkeypatch, tmp_path):
     # Login through Admin
     admin_client = admin_app.app.test_client()
 
-    admin_client.post("/", data={
+    admin_client.post("/login", data={
         "username": "admin",
         "password": "admin123"
     })
@@ -68,6 +68,6 @@ def test_admin_dashboard_connection(monkeypatch, tmp_path):
     dashboard_client = dashboard_app.app.test_client()
     dashboard_client.set_cookie("session", cookie.value)
 
-    response = dashboard_client.get("/")
+    response = dashboard_client.get("/dashboard")
 
     assert response.status_code == 200

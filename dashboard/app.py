@@ -50,7 +50,7 @@ def login_required():
 
 
 # Dashboard - Display people
-@app.route("/")
+@app.route("/dashboard")
 def dashboard():
 
     if not login_required():
@@ -68,7 +68,7 @@ def dashboard():
 
 
 # Add person
-@app.route("/add", methods=["GET", "POST"])
+@app.route("/dashboard/add", methods=["GET", "POST"])
 def add_person():
 
     if not login_required():
@@ -97,7 +97,7 @@ def add_person():
 
 
 # Logout
-@app.route("/logout")
+@app.route("/dashboard/logout")
 def logout():
 
     session.clear()

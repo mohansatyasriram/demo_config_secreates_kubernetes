@@ -19,7 +19,7 @@ def test_admin_login(monkeypatch, tmp_path):
 
     client = admin_app.app.test_client()
 
-    response = client.post("/", data={
+    response = client.post("/login", data={
         "username": "admin",
         "password": "admin123"
     })
@@ -40,7 +40,7 @@ def test_invalid_login(monkeypatch, tmp_path):
 
     client = admin_app.app.test_client()
 
-    response = client.post("/", data={
+    response = client.post("/login", data={
         "username": "wrong",
         "password": "wrong"
     })
